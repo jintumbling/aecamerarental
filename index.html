@@ -1,0 +1,1567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AE Camera Rental Booking Calendar</title>
+
+<!-- Inter Font -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+:root {
+  --palette-pink: #d83b8e;
+  --palette-peach: #e08b83;
+  --palette-cyan: #11a2b8;
+  --palette-yellow: #a89f1d;
+  --palette-green: #259b53;
+  
+  --grad-primary: linear-gradient(135deg, #d83b8e 0%, #11a2b8 100%);
+  --grad-warm: linear-gradient(135deg, #d83b8e 0%, #e08b83 100%);
+  --grad-cool: linear-gradient(135deg, #11a2b8 0%, #259b53 100%);
+  --grad-sunburst: linear-gradient(135deg, #e08b83 0%, #a89f1d 100%);
+  --grad-fresh: linear-gradient(135deg, #a89f1d 0%, #259b53 100%);
+  --grad-full: linear-gradient(135deg, #d83b8e 0%, #e08b83 25%, #11a2b8 50%, #a89f1d 75%, #259b53 100%);
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+-webkit-font-smoothing: antialiased;
+-moz-osx-font-smoothing: grayscale;
+}
+
+body{
+background: #fbf9f4; /* Cream Background */
+background-image: 
+  radial-gradient(at 0% 0%, rgba(216, 59, 142, 0.06) 0px, transparent 50%),
+  radial-gradient(at 100% 0%, rgba(17, 162, 184, 0.08) 0px, transparent 50%),
+  radial-gradient(at 100% 100%, rgba(37, 155, 83, 0.06) 0px, transparent 50%),
+  radial-gradient(at 0% 100%, rgba(168, 159, 29, 0.08) 0px, transparent 50%);
+background-attachment: fixed;
+padding: 90px 20px 20px 20px;
+color: #383042;
+}
+
+/* Navigation Bar */
+.navbar {
+display: flex;
+justify-content: space-between;
+align-items: center;
+background: rgba(255, 253, 248, 0.88);
+backdrop-filter: blur(12px);
+padding: 12px 30px;
+position: fixed;
+top: 0;
+left: 0;
+width: 100%;
+box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+z-index: 1000;
+border-bottom: 2px solid transparent;
+border-image: var(--grad-full) 1;
+}
+
+.nav-brand {
+display: flex;
+align-items: center;
+gap: 10px;
+font-size: 19px;
+font-weight: 800;
+background: var(--grad-primary);
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+letter-spacing: -0.02em;
+}
+
+.paw-logo {
+width: 28px;
+height: 28px;
+fill: var(--palette-pink);
+filter: drop-shadow(0 2px 4px rgba(216, 59, 142, 0.3));
+}
+
+.nav-actions {
+display: flex;
+align-items: center;
+gap: 12px;
+}
+
+/* Animated Add Booking Button in Navbar */
+button.add-btn{
+background: var(--grad-primary);
+border:none;
+padding:10px 20px;
+border-radius:12px;
+color:white;
+font-weight:700;
+cursor:pointer;
+transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+font-size: 13px;
+display: flex;
+align-items: center;
+gap: 6px;
+box-shadow: 0 4px 12px rgba(216, 59, 142, 0.3);
+text-shadow: 0 1px 2px rgba(0,0,0,0.15);
+}
+
+button.add-btn:hover{
+transform: translateY(-2px) scale(1.02);
+box-shadow: 0 6px 18px rgba(216, 59, 142, 0.45);
+filter: brightness(1.05);
+}
+
+button.add-btn:active, button.add-btn.btn-clicked {
+transform: scale(0.95);
+}
+
+/* Expanded Top Daily Summary Section */
+.daily-summary-section {
+background: rgba(255, 253, 248, 0.9);
+backdrop-filter: blur(12px);
+padding: 24px 28px;
+border-radius: 24px;
+box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+margin-bottom: 24px;
+position: relative;
+border: 1px solid rgba(0, 0, 0, 0.06);
+overflow: hidden;
+}
+
+.daily-summary-section::before {
+content: '';
+position: absolute;
+top: 0;
+left: 0;
+right: 0;
+height: 5px;
+background: var(--grad-full);
+}
+
+.summary-header {
+display: flex;
+justify-content: space-between;
+align-items: center;
+margin-bottom: 20px;
+flex-wrap: wrap;
+gap: 12px;
+}
+
+.summary-title h2 {
+font-size: 20px;
+color: #1c1624;
+font-weight: 800;
+letter-spacing: -0.02em;
+display: flex;
+align-items: center;
+gap: 8px;
+}
+
+.summary-controls {
+display: flex;
+align-items: center;
+gap: 12px;
+}
+
+.summary-controls label {
+font-size: 13px;
+font-weight: 700;
+color: #554a63;
+}
+
+.summary-controls input[type="date"] {
+padding: 8px 14px;
+border-radius: 10px;
+border: 1px solid #d9d1e3;
+font-size: 13px;
+color: #241d2e;
+outline: none;
+cursor: pointer;
+background: #ffffff;
+transition: all 0.2s;
+font-weight: 600;
+}
+
+.summary-controls input[type="date"]:focus {
+border-color: var(--palette-pink);
+box-shadow: 0 0 0 3px rgba(216, 59, 142, 0.15);
+}
+
+/* Dual Column Layout for Deliveries vs Returns */
+.summary-columns-wrapper {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 20px;
+}
+
+.summary-column {
+border-radius: 16px;
+padding: 18px;
+transition: transform 0.2s;
+}
+
+.col-delivery {
+background: linear-gradient(135deg, rgba(37, 155, 83, 0.08) 0%, rgba(17, 162, 184, 0.08) 100%);
+border: 1px solid rgba(37, 155, 83, 0.2);
+}
+
+.col-return {
+background: linear-gradient(135deg, rgba(216, 59, 142, 0.08) 0%, rgba(224, 139, 131, 0.08) 100%);
+border: 1px solid rgba(216, 59, 142, 0.2);
+}
+
+.summary-column-title {
+font-size: 15px;
+font-weight: 800;
+margin-bottom: 12px;
+display: flex;
+align-items: center;
+gap: 8px;
+padding-bottom: 8px;
+letter-spacing: -0.01em;
+}
+
+.title-delivery {
+color: #19783f;
+border-bottom: 2px solid rgba(37, 155, 83, 0.25);
+}
+
+.title-return {
+color: #b52270;
+border-bottom: 2px solid rgba(216, 59, 142, 0.25);
+}
+
+.summary-cards-container {
+display: flex;
+flex-direction: column;
+gap: 10px;
+min-height: 80px;
+}
+
+.summary-card {
+padding: 12px 16px;
+border-radius: 12px;
+display: flex;
+flex-direction: column;
+gap: 4px;
+box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+transition: all 0.2s ease;
+background: #ffffff;
+border: 1px solid #eee8f5;
+}
+
+.summary-card:hover {
+transform: translateY(-2px);
+box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+}
+
+.card-delivery {
+border-left: 5px solid var(--palette-green);
+}
+
+.card-return {
+border-left: 5px solid var(--palette-pink);
+}
+
+.summary-card .cam-title {
+font-size: 13px;
+font-weight: 800;
+color: #1c1624;
+letter-spacing: -0.01em;
+}
+
+.summary-card .renter-name {
+font-size: 13px;
+font-weight: 600;
+color: #40364d;
+line-height: 1.4;
+}
+
+.summary-card .time-range {
+font-size: 12px;
+color: #6a5f78;
+line-height: 1.4;
+}
+
+.no-summary-msg {
+font-size: 13px;
+color: #7d728c;
+font-style: italic;
+padding: 12px 0;
+}
+
+.wrapper{
+display:grid;
+grid-template-columns:230px 1fr;
+gap:18px;
+}
+
+.sidebar{
+background: rgba(255, 253, 248, 0.9);
+backdrop-filter: blur(12px);
+padding:18px;
+border-radius:20px;
+box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+height: fit-content;
+border: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.sidebar h2{
+margin-bottom:14px;
+background: var(--grad-warm);
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+font-size: 13px;
+font-weight: 800;
+letter-spacing: -0.01em;
+text-transform: uppercase;
+}
+
+.camera{
+padding:12px;
+margin-bottom:8px;
+background: #ffffff;
+border-radius:12px;
+font-weight:600;
+font-size: 13px;
+display:flex;
+justify-content:space-between;
+align-items: center;
+cursor: pointer;
+transition: all 0.25s ease;
+border: 1px solid #e9e2f2;
+color: #433952;
+}
+
+.camera:hover {
+background: #f7f3fd;
+transform: translateX(4px);
+box-shadow: 0 4px 12px rgba(17, 162, 184, 0.15);
+border-color: var(--palette-cyan);
+color: #1c1624;
+}
+
+.camera.active {
+background: var(--grad-primary);
+color: white;
+font-weight: 700;
+box-shadow: 0 4px 14px rgba(216, 59, 142, 0.3);
+text-shadow: 0 1px 2px rgba(0,0,0,0.15);
+border-color: transparent;
+}
+
+.status{
+width:11px;
+height:11px;
+border-radius:50%;
+flex-shrink: 0;
+box-shadow: 0 0 6px rgba(0,0,0,0.1);
+}
+
+.available{
+background: var(--palette-green);
+box-shadow: 0 0 8px var(--palette-green);
+}
+
+.booked{
+background: var(--palette-pink);
+box-shadow: 0 0 8px var(--palette-pink);
+}
+
+/* Main Dashboard Area */
+.main-dashboard {
+display: grid;
+grid-template-columns: 1fr 300px;
+gap: 18px;
+}
+
+/* Month Filter Bar above Calendar */
+.month-filter-container {
+background: rgba(255, 253, 248, 0.9);
+backdrop-filter: blur(12px);
+padding: 12px 20px;
+border-radius: 16px;
+margin-bottom: 16px;
+box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
+display: flex;
+align-items: center;
+gap: 12px;
+border: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.month-filter-container label {
+font-size: 13px;
+font-weight: 800;
+color: #2b2236;
+}
+
+.month-filter-container select {
+padding: 8px 16px;
+border-radius: 10px;
+border: 1px solid #d9d1e3;
+outline: none;
+font-size: 13px;
+background: #ffffff;
+color: #1c1624;
+cursor: pointer;
+font-weight: 700;
+transition: all 0.2s;
+}
+
+.month-filter-container select:focus {
+border-color: var(--palette-pink);
+box-shadow: 0 0 0 3px rgba(216, 59, 142, 0.15);
+}
+
+/* CALENDAR SECTION */
+.calendar-view {
+display: none;
+background: #fdfbf7;
+backdrop-filter: blur(12px);
+padding: 24px;
+border-radius:20px;
+box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+border: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+@keyframes fadeInSlide {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.calendar-view.active {
+display: block;
+animation: fadeInSlide 0.35s ease-out forwards;
+}
+
+.month{
+margin-bottom:28px;
+}
+
+.month h2{
+margin-bottom:14px;
+color: #1c1624;
+font-size: 18px;
+font-weight: 800;
+letter-spacing: -0.02em;
+display: inline-block;
+background: var(--grad-warm);
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+}
+
+.days{
+display:grid;
+grid-template-columns:repeat(7,1fr);
+gap:8px;
+}
+
+.dayName{
+font-weight:800;
+text-align:center;
+padding:6px;
+color:#655878;
+font-size: 11px;
+text-transform: uppercase;
+letter-spacing: 0.05em;
+}
+
+.day{
+min-height:56px;
+background: #ffffff;
+border-radius:12px;
+display:flex;
+flex-direction: column;
+justify-content:flex-start;
+align-items:center;
+cursor:pointer;
+transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+font-weight:600;
+font-size: 12px;
+color:#2b2236;
+position: relative;
+padding: 6px 2px;
+border: 1px solid #e9e2f2;
+box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+}
+
+.day:hover{
+background: linear-gradient(135deg, rgba(17, 162, 184, 0.12) 0%, rgba(168, 159, 29, 0.1) 100%);
+transform: translateY(-3px);
+border-color: var(--palette-cyan);
+box-shadow: 0 4px 14px rgba(17, 162, 184, 0.2);
+color: #1c1624;
+}
+
+.day.selected-day {
+border-color: var(--palette-pink) !important;
+box-shadow: 0 0 0 3px rgba(216, 59, 142, 0.25), 0 6px 16px rgba(216, 59, 142, 0.2) !important;
+transform: translateY(-2px);
+}
+
+.bookedDay{
+background: linear-gradient(135deg, rgba(216, 59, 142, 0.18) 0%, rgba(224, 139, 131, 0.18) 100%) !important;
+color: #1c1624;
+font-weight: 800;
+border-color: rgba(216, 59, 142, 0.5) !important;
+}
+
+.dog-icons-container {
+display: flex;
+flex-wrap: wrap;
+justify-content: center;
+gap: 2px;
+margin-top: 3px;
+max-width: 100%;
+}
+
+.dog-icon-booking {
+font-size: 13px;
+line-height: 1;
+transition: transform 0.2s ease;
+filter: drop-shadow(0 1px 2px rgba(0,0,0,0.15));
+}
+
+.day:hover .dog-icon-booking {
+transform: scale(1.3);
+}
+
+.empty{
+background:transparent !important;
+border: none !important;
+box-shadow: none !important;
+pointer-events:none;
+}
+
+/* Details Side Panel */
+.details-panel {
+background: rgba(255, 253, 248, 0.9);
+backdrop-filter: blur(12px);
+border-radius: 20px;
+padding: 20px;
+box-shadow: 0 8px 24px rgba(0,0,0,0.04);
+display: flex;
+flex-direction: column;
+gap: 16px;
+height: fit-content;
+max-height: 85vh;
+overflow-y: auto;
+position: sticky;
+top: 90px;
+border: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.panel-header {
+display: flex;
+justify-content: space-between;
+align-items: flex-baseline;
+border-bottom: 2px solid #eae2f2;
+padding-bottom: 12px;
+}
+
+.panel-weekday {
+font-size: 16px;
+font-weight: 800;
+color: #1c1624;
+letter-spacing: -0.01em;
+}
+
+.panel-date-num {
+font-size: 28px;
+font-weight: 800;
+background: var(--grad-primary);
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+}
+
+.panel-content {
+display: flex;
+flex-direction: column;
+gap: 14px;
+}
+
+.booking-card {
+background: #ffffff;
+padding: 16px;
+border-radius: 14px;
+border-left: 5px solid var(--palette-pink);
+box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+position: relative;
+border-top: 1px solid #f0eaf7;
+border-right: 1px solid #f0eaf7;
+border-bottom: 1px solid #f0eaf7;
+}
+
+.booking-card-header {
+display: flex;
+justify-content: space-between;
+align-items: center;
+margin-bottom: 10px;
+padding-bottom: 8px;
+border-bottom: 1px solid #f0eaf7;
+}
+
+.booking-number-badge {
+background: var(--grad-warm);
+color: white;
+font-size: 10px;
+font-weight: 800;
+padding: 3px 10px;
+border-radius: 12px;
+text-shadow: 0 1px 2px rgba(0,0,0,0.15);
+}
+
+.booking-card h4 {
+font-size: 13px;
+color: #b52270;
+font-weight: 800;
+}
+
+.booking-field {
+font-size: 12px;
+color: #615473;
+margin-bottom: 5px;
+display: flex;
+justify-content: space-between;
+}
+
+.booking-field strong {
+color: #1c1624;
+font-weight: 700;
+}
+
+.booking-actions {
+display: flex;
+gap: 8px;
+margin-top: 12px;
+}
+
+/* Pill Box Toggles in Side Panel */
+.status-pill-container {
+display: flex;
+gap: 8px;
+margin-top: 12px;
+padding-top: 12px;
+border-top: 1px dashed #e6def0;
+}
+
+.status-pill {
+flex: 1;
+display: flex;
+align-items: center;
+justify-content: center;
+padding: 7px 10px;
+border-radius: 20px;
+background: #f7f3fd;
+color: #554a63;
+font-size: 11px;
+font-weight: 700;
+cursor: pointer;
+transition: all 0.25s ease;
+user-select: none;
+border: 1px solid #dcd3e8;
+text-align: center;
+}
+
+.status-pill input {
+display: none;
+}
+
+.status-pill:hover {
+background: #efe7f8;
+}
+
+.status-pill.pill-delivered.active {
+background: var(--grad-fresh);
+color: #ffffff;
+border-color: var(--palette-green);
+box-shadow: 0 3px 10px rgba(37, 155, 83, 0.3);
+text-shadow: 0 1px 2px rgba(0,0,0,0.15);
+}
+
+.status-pill.pill-returned.active {
+background: var(--grad-warm);
+color: #ffffff;
+border-color: var(--palette-pink);
+box-shadow: 0 3px 10px rgba(216, 59, 142, 0.3);
+text-shadow: 0 1px 2px rgba(0,0,0,0.15);
+}
+
+.no-booking-msg {
+font-size: 13px;
+color: #7d728c;
+font-style: italic;
+text-align: center;
+padding: 20px 0;
+}
+
+/* Modal Popup */
+.modal-overlay {
+position: fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background: rgba(30, 24, 38, 0.4);
+backdrop-filter: blur(8px);
+display: none;
+justify-content: center;
+align-items: center;
+z-index: 2000;
+}
+
+.modal {
+background: #ffffff;
+padding: 26px;
+border-radius: 22px;
+width: 400px;
+box-shadow: 0 16px 40px rgba(0,0,0,0.12);
+border: 2px solid transparent;
+border-image: var(--grad-full) 1;
+}
+
+.modal h3 {
+margin-bottom: 16px;
+font-weight: 800;
+font-size: 18px;
+letter-spacing: -0.01em;
+background: var(--grad-primary);
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+}
+
+.modal-group {
+margin-bottom: 14px;
+display: flex;
+flex-direction: column;
+gap: 5px;
+}
+
+.modal-group label {
+font-size: 12px;
+color: #40364d;
+font-weight: 700;
+}
+
+.modal-group label .req {
+color: var(--palette-pink);
+}
+
+.modal-group input, .modal-group select {
+padding: 10px 12px;
+border-radius: 10px;
+border: 1px solid #d9d1e3;
+outline: none;
+font-size: 13px;
+background: #fcfbfe;
+color: #1c1624;
+transition: all 0.2s;
+font-weight: 500;
+}
+
+.modal-group input:focus, .modal-group select:focus {
+border-color: var(--palette-pink);
+background: #ffffff;
+box-shadow: 0 0 0 3px rgba(216, 59, 142, 0.15);
+}
+
+/* Custom Time Selector Row with AM/PM */
+.time-selector-row {
+display: flex;
+gap: 8px;
+}
+
+.time-selector-row input[type="text"] {
+flex: 1;
+}
+
+.time-selector-row select {
+width: 75px;
+}
+
+.modal-actions {
+display: flex;
+justify-content: flex-end;
+gap: 10px;
+margin-top: 20px;
+}
+
+.btn-edit {
+background: var(--grad-cool);
+border: none;
+padding: 8px 14px;
+border-radius: 10px;
+cursor: pointer;
+color: #ffffff;
+font-weight: 700;
+font-size: 11px;
+transition: all 0.2s;
+flex: 1;
+box-shadow: 0 2px 8px rgba(17, 162, 184, 0.25);
+text-shadow: 0 1px 2px rgba(0,0,0,0.15);
+}
+
+.btn-edit:hover {
+transform: translateY(-1px);
+box-shadow: 0 4px 12px rgba(17, 162, 184, 0.35);
+}
+
+.btn-cancel {
+background: #eae2f2;
+border: none;
+padding: 8px 14px;
+border-radius: 10px;
+cursor: pointer;
+color: #554a63;
+font-weight: 700;
+font-size: 11px;
+flex: 1;
+transition: all 0.2s;
+}
+
+.btn-cancel:hover {
+background: #ded5e8;
+color: #1c1624;
+}
+
+.btn-save {
+background: var(--grad-primary);
+border: none;
+padding: 9px 18px;
+border-radius: 10px;
+color: white;
+cursor: pointer;
+font-weight: 800;
+font-size: 13px;
+box-shadow: 0 4px 12px rgba(216, 59, 142, 0.3);
+transition: all 0.2s;
+text-shadow: 0 1px 2px rgba(0,0,0,0.15);
+}
+
+.btn-save:hover {
+transform: translateY(-1px);
+box-shadow: 0 6px 18px rgba(216, 59, 142, 0.45);
+}
+
+@media (max-width: 768px) {
+  .summary-columns-wrapper {
+    grid-template-columns: 1fr;
+  }
+}
+
+</style>
+
+</head>
+<body>
+
+<!-- Navigation Bar -->
+<nav class="navbar">
+  <div class="nav-brand">
+    <svg class="paw-logo" viewBox="0 0 24 24">
+      <path d="M12 8.5c1.8 0 3-1.4 3-3.1 0-1.7-1.2-3.1-3-3.1s-3 1.4-3 3.1c0 1.7 1.2 3.1 3 3.1zm-5.5 1.5c1.4 0 2.5-1.1 2.5-2.5S7.9 5 6.5 5 4 6.1 4 7.5s1.1 2.5 2.5 2.5zm11 0c1.4 0 2.5-1.1 2.5-2.5S18.9 5 17.5 5 15 6.1 15 7.5s1.1 2.5 2.5 2.5zM12 10.5c-3.8 0-7 2.6-7 6 0 2.9 2.4 5.5 7 5.5s7-2.6 7-5.5c0-3.4-3.2-6-7-6z"/>
+    </svg>
+    <span>AE Camera Rental</span>
+  </div>
+  <div class="nav-actions">
+    <button class="add-btn" id="openModalBtn">+ Add Booking</button>
+  </div>
+</nav>
+
+<!-- Expanded Daily Summary Section -->
+<section class="daily-summary-section">
+  <div class="summary-header">
+    <div class="summary-title">
+      <h2>Daily Rental Overview</h2>
+    </div>
+    <div class="summary-controls">
+      <label for="summaryDatePicker">Select Overview Date:</label>
+      <input type="date" id="summaryDatePicker" value="2026-08-01" min="2026-01-01" max="2026-12-31">
+    </div>
+  </div>
+
+  <div class="summary-columns-wrapper">
+    <!-- Light Green Deliveries Column -->
+    <div class="summary-column col-delivery">
+      <div class="summary-column-title title-delivery">
+        <span>🚚</span> Deliveries for the Day
+      </div>
+      <div class="summary-cards-container" id="deliveryCardsContainer">
+        <!-- Populated via JS -->
+      </div>
+    </div>
+
+    <!-- Light Red Returns Column -->
+    <div class="summary-column col-return">
+      <div class="summary-column-title title-return">
+        <span>📦</span> Returns for the Day
+      </div>
+      <div class="summary-cards-container" id="returnCardsContainer">
+        <!-- Populated via JS -->
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrapper">
+
+<div class="sidebar">
+  <h2>Camera</h2>
+  <div class="camera-list" id="cameraList">
+    <div class="camera active" data-id="dji-action-5">DJI Action 5 Pro <div class="status available"></div></div>
+    <div class="camera" data-id="insta360-go">Insta360 Go Ultra <div class="status available"></div></div>
+    <div class="camera" data-id="dji-pocket-3">DJI Osmo Pocket 3 <div class="status available"></div></div>
+    <div class="camera" data-id="kodak-fz55">Kodak Pixpro FZ55 <div class="status available"></div></div>
+    <div class="camera" data-id="kodak-wpz2">Kodak Pixpro WPZ2 <div class="status available"></div></div>
+    <div class="camera" data-id="lumix-g100d">Lumix G100D <div class="status available"></div></div>
+    <div class="camera" data-id="sony-a6400">Sony A6400 <div class="status available"></div></div>
+  </div>
+</div>
+
+<div class="main-dashboard">
+  <div>
+    <!-- Small Section for 12 Months Dropdown -->
+    <div class="month-filter-container">
+      <label for="monthSelectFilter">Display Month:</label>
+      <select id="monthSelectFilter" onchange="filterCalendarMonth(this.value)">
+        <option value="all" selected>All Months</option>
+        <option value="january">January</option>
+        <option value="february">February</option>
+        <option value="march">March</option>
+        <option value="april">April</option>
+        <option value="may">May</option>
+        <option value="june">June</option>
+        <option value="july">July</option>
+        <option value="august">August</option>
+        <option value="september">September</option>
+        <option value="october">October</option>
+        <option value="november">November</option>
+        <option value="december">December</option>
+      </select>
+    </div>
+
+    <div id="calendarContainer">
+      <!-- Camera Calendar Views -->
+    </div>
+  </div>
+
+  <!-- Side Details Panel -->
+  <div class="details-panel">
+    <div class="panel-header">
+      <div class="panel-weekday" id="panelWeekday">Select Date</div>
+      <div class="panel-date-num" id="panelDateNum">--</div>
+    </div>
+    <div class="panel-content" id="panelContent">
+      <div class="no-booking-msg">Click on any date to inspect booking details.</div>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<!-- Booking Modal -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <h3 id="modalTitle">Add New Booking</h3>
+    <form id="bookingForm" onsubmit="event.preventDefault(); saveBooking();">
+      <div class="modal-group">
+        <label for="renterInput">Renter Name <span class="req">*</span></label>
+        <input type="text" id="renterInput" placeholder="e.g. Alex Smith" required>
+      </div>
+      
+      <div class="modal-group">
+        <label for="cameraSelectInput">Camera Category <span class="req">*</span></label>
+        <select id="cameraSelectInput" required>
+          <option value="" disabled selected>Select a camera</option>
+          <option value="dji-action-5">DJI Action 5 Pro</option>
+          <option value="insta360-go">Insta360 Go Ultra</option>
+          <option value="dji-pocket-3">DJI Osmo Pocket 3</option>
+          <option value="kodak-fz55">Kodak Pixpro FZ55</option>
+          <option value="kodak-wpz2">Kodak Pixpro WPZ2</option>
+          <option value="lumix-g100d">Lumix G100D</option>
+          <option value="sony-a6400">Sony A6400</option>
+        </select>
+      </div>
+
+      <div class="modal-group">
+        <label for="deliveryDateInput">Delivery Date <span class="req">*</span></label>
+        <input type="date" id="deliveryDateInput" min="2026-01-01" max="2026-12-31" value="2026-08-01" required>
+      </div>
+      
+      <div class="modal-group">
+        <label>Pickup / Delivery Time <span class="req">*</span></label>
+        <div class="time-selector-row">
+          <input type="text" id="pickupTimeInput" placeholder="09:00" value="09:00" required>
+          <select id="pickupAmpmInput">
+            <option value="AM" selected>AM</option>
+            <option value="PM">PM</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="modal-group">
+        <label for="returnDateInput">Return Date <span class="req">*</span></label>
+        <input type="date" id="returnDateInput" min="2026-01-01" max="2026-12-31" value="2026-08-01" required>
+      </div>
+
+      <div class="modal-group">
+        <label>Return Time <span class="req">*</span></label>
+        <div class="time-selector-row">
+          <input type="text" id="returnTimeInput" placeholder="06:00" value="06:00" required>
+          <select id="returnAmpmInput">
+            <option value="AM">AM</option>
+            <option value="PM" selected>PM</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn-cancel" id="closeModalBtn">Cancel</button>
+        <button type="submit" class="btn-save" id="saveBookingBtn">Save Booking</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+
+const months=[
+  {name:"January",days:31,start:4, num: 1},
+  {name:"February",days:28,start:0, num: 2},
+  {name:"March",days:31,start:0, num: 3},
+  {name:"April",days:30,start:3, num: 4},
+  {name:"May",days:31,start:5, num: 5},
+  {name:"June",days:30,start:1, num: 6},
+  {name:"July",days:31,start:3, num: 7},
+  {name:"August",days:31,start:6, num: 8},
+  {name:"September",days:30,start:2, num: 9},
+  {name:"October",days:31,start:4, num: 10},
+  {name:"November",days:30,start:0, num: 11},
+  {name:"December",days:31,start:2, num: 12},
+];
+
+const weekdays=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+const weekdayAbbr=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+
+// Multi-booking store structure loaded from localStorage or initialized empty
+let bookingsStore = JSON.parse(localStorage.getItem("ae_camera_bookings")) || {}; 
+let activeEditingState = null; 
+
+const calendarContainer = document.getElementById("calendarContainer");
+const cameraElements = document.querySelectorAll(".sidebar .camera");
+
+// Side Panel Elements
+const panelWeekday = document.getElementById("panelWeekday");
+const panelDateNum = document.getElementById("panelDateNum");
+const panelContent = document.getElementById("panelContent");
+
+// Summary Dashboard Elements
+const summaryDatePicker = document.getElementById("summaryDatePicker");
+const deliveryCardsContainer = document.getElementById("deliveryCardsContainer");
+const returnCardsContainer = document.getElementById("returnCardsContainer");
+
+// Save store state to localStorage
+function persistBookings() {
+  localStorage.setItem("ae_camera_bookings", JSON.stringify(bookingsStore));
+}
+
+// Date Formatter: YYYY-MM-DD to "Aug 1, 2026"
+function formatDateShort(dateStr) {
+  if (!dateStr) return "";
+  const [year, month, day] = dateStr.split("-").map(Number);
+  const monthNamesShort = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  return `${monthNamesShort[month - 1]} ${day}, ${year}`;
+}
+
+// Helper Functions to Parse Time to Timestamp for Overlap Calculation
+function parseTimeToMinutes(timeStr, ampm) {
+  let [hours, minutes] = timeStr.split(':').map(Number);
+  if (isNaN(minutes)) minutes = 0;
+  if (isNaN(hours)) hours = 0;
+
+  if (ampm === "PM" && hours < 12) hours += 12;
+  if (ampm === "AM" && hours === 12) hours = 0;
+
+  return hours * 60 + minutes;
+}
+
+function parseDateTimeToTimestamp(dateStr, timeStrWithAmpm) {
+  const [timeStr, ampm] = timeStrWithAmpm.split(" ");
+  const minutes = parseTimeToMinutes(timeStr, ampm);
+  const dateObj = new Date(dateStr);
+  return dateObj.getTime() + minutes * 60 * 1000;
+}
+
+// Build Calendar Views per Camera for all 12 Months
+cameraElements.forEach((camEl, idx) => {
+  const camId = camEl.dataset.id;
+  if (!bookingsStore[camId]) {
+    bookingsStore[camId] = {};
+  }
+
+  const calView = document.createElement("div");
+  calView.className = `calendar-view ${idx === 0 ? 'active' : ''}`;
+  calView.id = `cal-view-${camId}`;
+
+  months.forEach(month => {
+    const section = document.createElement("div");
+    section.className = "month";
+    section.id = `${camId}-${month.name.toLowerCase()}`;
+    section.dataset.month = month.name.toLowerCase();
+
+    section.innerHTML = `<h2>${month.name} 2026</h2>`;
+
+    const grid = document.createElement("div");
+    grid.className = "days";
+
+    weekdayAbbr.forEach(day => {
+      const d = document.createElement("div");
+      d.className = "dayName";
+      d.innerText = day;
+      grid.appendChild(d);
+    });
+
+    for(let i = 0; i < month.start; i++) {
+      const empty = document.createElement("div");
+      empty.className = "empty";
+      grid.appendChild(empty);
+    }
+
+    for(let i = 1; i <= month.days; i++) {
+      const day = document.createElement("div");
+      day.className = "day";
+      const dateKey = `2026-${String(month.num).padStart(2, '0')}-${String(i).padStart(2, '0')}`;
+      day.id = `${camId}-${dateKey}`;
+      day.innerHTML = `<span>${i}</span><div class="dog-icons-container"></div>`;
+
+      const dayOfWeekIndex = (month.start + i - 1) % 7;
+      const dayOfWeekName = weekdays[dayOfWeekIndex];
+
+      day.onclick = (e) => {
+        e.stopPropagation();
+        selectDayCell(day, camId, month.name, i, dayOfWeekName, dateKey);
+      };
+
+      grid.appendChild(day);
+    }
+
+    section.appendChild(grid);
+    calView.appendChild(section);
+  });
+
+  calendarContainer.appendChild(calView);
+  
+  // Initialize UI state elements from loaded storage
+  Object.keys(bookingsStore[camId]).forEach(dateKey => {
+    refreshDayCell(camId, dateKey);
+  });
+  updateSidebarStatus(camId);
+});
+
+// Month Filter Function
+function filterCalendarMonth(selectedMonth) {
+  const allMonthSections = document.querySelectorAll(".month");
+  allMonthSections.forEach(sec => {
+    if (selectedMonth === "all" || sec.dataset.month === selectedMonth) {
+      sec.style.display = "block";
+    } else {
+      sec.style.display = "none";
+    }
+  });
+}
+
+// Tab Click Switching Handler
+cameraElements.forEach(camEl => {
+  camEl.addEventListener("click", () => {
+    switchCameraTab(camEl.dataset.id);
+  });
+});
+
+function switchCameraTab(targetCamId) {
+  cameraElements.forEach(c => {
+    if (c.dataset.id === targetCamId) c.classList.add("active");
+    else c.classList.remove("active");
+  });
+
+  document.querySelectorAll(".calendar-view").forEach(view => {
+    view.classList.remove("active");
+  });
+  
+  const nextView = document.getElementById(`cal-view-${targetCamId}`);
+  if (nextView) nextView.classList.add("active");
+
+  resetSidePanel();
+}
+
+// Select Day Cell & Populate Side Panel
+function selectDayCell(dayEl, camId, monthName, dateNum, dayOfWeek, dateKey) {
+  document.querySelectorAll('.day').forEach(d => d.classList.remove('selected-day'));
+  dayEl.classList.add('selected-day');
+
+  panelWeekday.innerText = `${dayOfWeek}, ${monthName}`;
+  panelDateNum.innerText = dateNum;
+
+  const bookingsList = bookingsStore[camId][dateKey] || [];
+  const activeCamName = document.querySelector(`.sidebar .camera[data-id="${camId}"]`).childNodes[0].textContent.trim();
+
+  if (bookingsList.length > 0) {
+    let cardsHTML = "";
+    bookingsList.forEach((booking, index) => {
+      cardsHTML += `
+        <div class="booking-card">
+          <div class="booking-card-header">
+            <span class="booking-number-badge">Booking #${index + 1}</span>
+            <h4>${activeCamName}</h4>
+          </div>
+          <div class="booking-field"><span>Renter:</span> <strong>${booking.renter}</strong></div>
+          <div class="booking-field"><span>Delivery Date:</span> <strong>${formatDateShort(booking.deliveryDate)}</strong></div>
+          <div class="booking-field"><span>Pickup Time:</span> <strong>${booking.pickup}</strong></div>
+          <div class="booking-field"><span>Return Date:</span> <strong>${formatDateShort(booking.returnDate)}</strong></div>
+          <div class="booking-field"><span>Return Time:</span> <strong>${booking.returnTime}</strong></div>
+          
+          <div class="status-pill-container">
+            <label class="status-pill pill-delivered ${booking.isDelivered ? 'active' : ''}">
+              <input type="checkbox" ${booking.isDelivered ? 'checked' : ''} onchange="toggleBookingStatusPill('${camId}', '${dateKey}', ${booking.id}, 'isDelivered', this)">
+              <span>🚚 Delivered</span>
+            </label>
+            <label class="status-pill pill-returned ${booking.isReturned ? 'active' : ''}">
+              <input type="checkbox" ${booking.isReturned ? 'checked' : ''} onchange="toggleBookingStatusPill('${camId}', '${dateKey}', ${booking.id}, 'isReturned', this)">
+              <span>📦 Returned</span>
+            </label>
+          </div>
+          
+          <div class="booking-actions">
+            <button class="btn-edit" onclick="editBooking('${camId}', '${dateKey}', ${booking.id})">Edit</button>
+            <button class="btn-cancel" onclick="removeBooking('${camId}', '${dateKey}', ${booking.id})">Cancel</button>
+          </div>
+        </div>
+      `;
+    });
+    panelContent.innerHTML = cardsHTML;
+  } else {
+    panelContent.innerHTML = `<div class="no-booking-msg">No bookings for this date.</div>`;
+  }
+}
+
+// Toggle Delivered / Returned status for pill box
+function toggleBookingStatusPill(camId, dateKey, bookingId, field, checkboxEl) {
+  const list = bookingsStore[camId] && bookingsStore[camId][dateKey];
+  if (list) {
+    const booking = list.find(b => b.id === bookingId);
+    if (booking) {
+      booking[field] = checkboxEl.checked;
+      persistBookings();
+      const pillLabel = checkboxEl.parentElement;
+      if (checkboxEl.checked) {
+        pillLabel.classList.add("active");
+      } else {
+        pillLabel.classList.remove("active");
+      }
+      renderDailySummary();
+    }
+  }
+}
+
+function resetSidePanel() {
+  document.querySelectorAll('.day').forEach(d => d.classList.remove('selected-day'));
+  panelWeekday.innerText = "Select Date";
+  panelDateNum.innerText = "--";
+  panelContent.innerHTML = `<div class="no-booking-msg">Click on any date to inspect booking details.</div>`;
+}
+
+// Edit Specific Booking
+function editBooking(camId, dateKey, bookingId) {
+  const list = bookingsStore[camId][dateKey] || [];
+  const booking = list.find(b => b.id === bookingId);
+  if (!booking) return;
+
+  activeEditingState = { camId, oldDateKey: dateKey, bookingId };
+
+  document.getElementById("modalTitle").innerText = "Edit Booking";
+
+  renterInput.value = booking.renter;
+  cameraSelectInput.value = camId;
+  deliveryDateInput.value = booking.deliveryDate;
+  
+  // Parse pickup 12hr time
+  const [pTime, pAmpm] = booking.pickup.split(" ");
+  pickupTimeInput.value = pTime;
+  pickupAmpmInput.value = pAmpm || "AM";
+
+  returnDateInput.value = booking.returnDate;
+  
+  // Parse return 12hr time
+  const [rTime, rAmpm] = booking.returnTime.split(" ");
+  returnTimeInput.value = rTime;
+  returnAmpmInput.value = rAmpm || "PM";
+
+  modalOverlay.style.display = "flex";
+}
+
+// Render Separated Daily Overview Dashboard
+function renderDailySummary() {
+  const selectedDateVal = summaryDatePicker.value;
+  if (!selectedDateVal) return;
+
+  let deliveryHTML = "";
+  let returnHTML = "";
+  let deliveryCount = 0;
+  let returnCount = 0;
+
+  cameraElements.forEach(camEl => {
+    const camId = camEl.dataset.id;
+    const camName = camEl.childNodes[0].textContent.trim();
+    
+    if (bookingsStore[camId]) {
+      Object.keys(bookingsStore[camId]).forEach(bKey => {
+        const bookingsList = bookingsStore[camId][bKey];
+
+        bookingsList.forEach(booking => {
+          // Delivery Match (Only display if not marked as Delivered)
+          if (booking.deliveryDate === selectedDateVal && !booking.isDelivered) {
+            deliveryCount++;
+            deliveryHTML += `
+              <div class="summary-card card-delivery">
+                <div class="cam-title">Camera Type: ${camName}</div>
+                <div class="renter-name">Name of Renter: ${booking.renter}</div>
+                <div class="time-range">Delivery Date: ${formatDateShort(booking.deliveryDate)}</div>
+                <div class="time-range">Pickup Time: ${booking.pickup}</div>
+              </div>
+            `;
+          }
+
+          // Return Match (Only display if not marked as Returned)
+          if (booking.returnDate === selectedDateVal && !booking.isReturned) {
+            returnCount++;
+            returnHTML += `
+              <div class="summary-card card-return">
+                <div class="cam-title">Camera Type: ${camName}</div>
+                <div class="renter-name">Name of Renter: ${booking.renter}</div>
+                <div class="time-range">Return Date: ${formatDateShort(booking.returnDate)}</div>
+                <div class="time-range">Return Time: ${booking.returnTime}</div>
+              </div>
+            `;
+          }
+        });
+      });
+    }
+  });
+
+  deliveryCardsContainer.innerHTML = deliveryCount > 0 
+    ? deliveryHTML 
+    : `<div class="no-summary-msg">No camera deliveries scheduled.</div>`;
+
+  returnCardsContainer.innerHTML = returnCount > 0 
+    ? returnHTML 
+    : `<div class="no-summary-msg">No camera returns scheduled.</div>`;
+}
+
+summaryDatePicker.addEventListener("change", renderDailySummary);
+
+// Refresh Cell UI with Emojis
+function refreshDayCell(camId, dateKey) {
+  const dayEl = document.getElementById(`${camId}-${dateKey}`);
+  if (!dayEl) return;
+
+  const bookingsList = bookingsStore[camId] && bookingsStore[camId][dateKey] ? bookingsStore[camId][dateKey] : [];
+  const iconsContainer = dayEl.querySelector(".dog-icons-container");
+  
+  if (bookingsList.length > 0) {
+    dayEl.classList.add("bookedDay");
+    iconsContainer.innerHTML = bookingsList.map(() => `<span class="dog-icon-booking">🐶</span>`).join("");
+  } else {
+    dayEl.classList.remove("bookedDay");
+    iconsContainer.innerHTML = "";
+  }
+}
+
+// Remove Specific Booking
+function removeBooking(camId, dateKey, bookingId) {
+  if (bookingsStore[camId] && bookingsStore[camId][dateKey]) {
+    bookingsStore[camId][dateKey] = bookingsStore[camId][dateKey].filter(b => b.id !== bookingId);
+    if (bookingsStore[camId][dateKey].length === 0) {
+      delete bookingsStore[camId][dateKey];
+    }
+  }
+
+  persistBookings();
+  refreshDayCell(camId, dateKey);
+  
+  const dayEl = document.getElementById(`${camId}-${dateKey}`);
+  if (dayEl && dayEl.classList.contains("selected-day")) {
+    dayEl.click();
+  } else {
+    resetSidePanel();
+  }
+
+  updateSidebarStatus(camId);
+  renderDailySummary();
+}
+
+function updateSidebarStatus(camId) {
+  const totalBookings = bookingsStore[camId] ? Object.keys(bookingsStore[camId]).reduce((acc, key) => acc + bookingsStore[camId][key].length, 0) : 0;
+  const camSidebarEl = document.querySelector(`.sidebar .camera[data-id="${camId}"] .status`);
+  if (camSidebarEl) {
+    camSidebarEl.className = totalBookings > 0 ? "status booked" : "status available";
+  }
+}
+
+// Modal Logic
+const modalOverlay = document.getElementById("modalOverlay");
+const openModalBtn = document.getElementById("openModalBtn");
+const closeModalBtn = document.getElementById("closeModalBtn");
+const renterInput = document.getElementById("renterInput");
+const cameraSelectInput = document.getElementById("cameraSelectInput");
+const deliveryDateInput = document.getElementById("deliveryDateInput");
+const returnDateInput = document.getElementById("returnDateInput");
+const pickupTimeInput = document.getElementById("pickupTimeInput");
+const pickupAmpmInput = document.getElementById("pickupAmpmInput");
+const returnTimeInput = document.getElementById("returnTimeInput");
+const returnAmpmInput = document.getElementById("returnAmpmInput");
+
+openModalBtn.onclick = () => {
+  openModalBtn.classList.add("btn-clicked");
+  setTimeout(() => openModalBtn.classList.remove("btn-clicked"), 150);
+
+  activeEditingState = null; 
+  document.getElementById("modalTitle").innerText = "Add New Booking";
+
+  const activeTab = document.querySelector(".sidebar .camera.active");
+  if (activeTab) {
+    cameraSelectInput.value = activeTab.dataset.id;
+  }
+
+  renterInput.value = "";
+  modalOverlay.style.display = "flex";
+};
+
+closeModalBtn.onclick = () => {
+  modalOverlay.style.display = "none";
+  activeEditingState = null;
+};
+
+// Save Booking Logic with Time Coincidence Check
+function saveBooking() {
+  const selectedCamId = cameraSelectInput.value;
+  const renterVal = renterInput.value.trim();
+  const deliveryVal = deliveryDateInput.value;
+  const returnDateVal = returnDateInput.value;
+  
+  const pickupVal = `${pickupTimeInput.value.trim()} ${pickupAmpmInput.value}`;
+  const returnVal = `${returnTimeInput.value.trim()} ${returnAmpmInput.value}`;
+
+  if (!renterVal || !selectedCamId || !deliveryVal || !returnDateVal || !pickupTimeInput.value || !returnTimeInput.value) {
+    alert("Please fill in all required fields.");
+    return;
+  }
+
+  const newStart = parseDateTimeToTimestamp(deliveryVal, pickupVal);
+  const newEnd = parseDateTimeToTimestamp(returnDateVal, returnVal);
+
+  if (newEnd <= newStart) {
+    alert("Return date/time must be later than the delivery date/time.");
+    return;
+  }
+
+  // Check for time overlap with existing bookings across all dates for the chosen camera
+  let hasOverlap = false;
+  let conflictingRenter = "";
+
+  Object.keys(bookingsStore[selectedCamId] || {}).forEach(dateKey => {
+    const list = bookingsStore[selectedCamId][dateKey];
+    list.forEach(booking => {
+      // Skip the current booking being edited
+      if (activeEditingState && booking.id === activeEditingState.bookingId) return;
+
+      const existingStart = parseDateTimeToTimestamp(booking.deliveryDate, booking.pickup);
+      const existingEnd = parseDateTimeToTimestamp(booking.returnDate, booking.returnTime);
+
+      // Check time overlap: (StartA < EndB) AND (EndA > StartB)
+      if (newStart < existingEnd && newEnd > existingStart) {
+        hasOverlap = true;
+        conflictingRenter = booking.renter;
+      }
+    });
+  });
+
+  if (hasOverlap) {
+    alert(`Time Conflict: This camera is already booked by ${conflictingRenter} during the selected time period.`);
+    return;
+  }
+
+  const dateKey = deliveryVal;
+  let prevDeliveredStatus = false;
+  let prevReturnedStatus = false;
+  let bookingIdToUse = Date.now();
+
+  if (activeEditingState) {
+    const { camId: oldCamId, oldDateKey, bookingId } = activeEditingState;
+
+    if (bookingsStore[oldCamId] && bookingsStore[oldCamId][oldDateKey]) {
+      const oldBooking = bookingsStore[oldCamId][oldDateKey].find(b => b.id === bookingId);
+      if (oldBooking) {
+        prevDeliveredStatus = oldBooking.isDelivered || false;
+        prevReturnedStatus = oldBooking.isReturned || false;
+        bookingIdToUse = oldBooking.id;
+      }
+      bookingsStore[oldCamId][oldDateKey] = bookingsStore[oldCamId][oldDateKey].filter(b => b.id !== bookingId);
+      if (bookingsStore[oldCamId][oldDateKey].length === 0) {
+        delete bookingsStore[oldCamId][oldDateKey];
+      }
+    }
+    refreshDayCell(oldCamId, oldDateKey);
+  }
+
+  if (!bookingsStore[selectedCamId]) {
+    bookingsStore[selectedCamId] = {};
+  }
+  if (!bookingsStore[selectedCamId][dateKey]) {
+    bookingsStore[selectedCamId][dateKey] = [];
+  }
+
+  bookingsStore[selectedCamId][dateKey].push({
+    id: bookingIdToUse,
+    renter: renterVal,
+    deliveryDate: deliveryVal,
+    pickup: pickupVal,
+    returnDate: returnDateVal,
+    returnTime: returnVal,
+    isDelivered: prevDeliveredStatus,
+    isReturned: prevReturnedStatus
+  });
+
+  persistBookings();
+  switchCameraTab(selectedCamId);
+  refreshDayCell(selectedCamId, dateKey);
+
+  const targetDayEl = document.getElementById(`${selectedCamId}-${dateKey}`);
+  if (targetDayEl) {
+    targetDayEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    targetDayEl.click();
+  }
+
+  updateSidebarStatus(selectedCamId);
+  renderDailySummary();
+  modalOverlay.style.display = "none";
+  renterInput.value = "";
+  activeEditingState = null;
+}
+
+// Initial summary load
+renderDailySummary();
+
+</script>
+
+</body>
+</html>
