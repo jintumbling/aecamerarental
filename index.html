@@ -87,6 +87,12 @@ fill: var(--palette-pink);
 filter: drop-shadow(0 2px 4px rgba(216, 59, 142, 0.3));
 }
 
+.nav-center {
+position: absolute;
+left: 50%;
+transform: translateX(-50%);
+}
+
 .nav-actions {
 display: flex;
 align-items: center;
@@ -121,6 +127,36 @@ button.add-btn:active, button.add-btn.btn-clicked {
 transform: scale(0.95);
 }
 
+/* Section Divider */
+.section-divider {
+display: flex;
+align-items: center;
+text-align: center;
+margin: 32px 0 24px 0;
+gap: 16px;
+}
+
+.section-divider::before,
+.section-divider::after {
+content: '';
+flex: 1;
+height: 2px;
+background: linear-gradient(90deg, transparent, rgba(216, 59, 142, 0.25), transparent);
+}
+
+.section-divider-content {
+display: flex;
+align-items: center;
+gap: 8px;
+font-size: 14px;
+font-weight: 800;
+background: var(--grad-warm);
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+letter-spacing: 0.05em;
+text-transform: uppercase;
+}
+
 /* Expanded Top Daily Summary Section */
 .daily-summary-section {
 background: rgba(255, 253, 248, 0.9);
@@ -128,7 +164,7 @@ backdrop-filter: blur(12px);
 padding: 24px 28px;
 border-radius: 24px;
 box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
-margin-bottom: 24px;
+margin-bottom: 12px;
 position: relative;
 border: 1px solid rgba(0, 0, 0, 0.06);
 overflow: hidden;
@@ -204,6 +240,8 @@ gap: 20px;
 border-radius: 16px;
 padding: 18px;
 transition: transform 0.2s;
+display: flex;
+flex-direction: column;
 }
 
 .col-delivery {
@@ -216,32 +254,101 @@ background: linear-gradient(135deg, rgba(216, 59, 142, 0.08) 0%, rgba(224, 139, 
 border: 1px solid rgba(216, 59, 142, 0.2);
 }
 
+.summary-column-header {
+display: flex;
+justify-content: space-between;
+align-items: center;
+margin-bottom: 12px;
+padding-bottom: 8px;
+cursor: pointer;
+user-select: none;
+}
+
+.summary-column-header-left {
+display: flex;
+align-items: center;
+gap: 10px;
+}
+
+.collapse-toggle-btn {
+background: #ffffff;
+border: 1px solid rgba(0,0,0,0.1);
+width: 24px;
+height: 24px;
+border-radius: 6px;
+font-size: 12px;
+font-weight: 800;
+display: flex;
+align-items: center;
+justify-content: center;
+cursor: pointer;
+box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+transition: all 0.2s;
+}
+
+.collapse-toggle-btn:hover {
+background: var(--grad-primary);
+color: #ffffff;
+border-color: transparent;
+}
+
 .summary-column-title {
 font-size: 15px;
 font-weight: 800;
-margin-bottom: 12px;
 display: flex;
 align-items: center;
 gap: 8px;
-padding-bottom: 8px;
 letter-spacing: -0.01em;
 }
 
 .title-delivery {
 color: #19783f;
-border-bottom: 2px solid rgba(37, 155, 83, 0.25);
 }
 
 .title-return {
 color: #b52270;
+}
+
+.summary-column-header.title-delivery {
+border-bottom: 2px solid rgba(37, 155, 83, 0.25);
+}
+
+.summary-column-header.title-return {
 border-bottom: 2px solid rgba(216, 59, 142, 0.25);
+}
+
+/* Total Count Box Badge */
+.summary-total-badge {
+background: #ffffff;
+font-size: 12px;
+font-weight: 800;
+padding: 3px 10px;
+border-radius: 12px;
+box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+border: 1px solid rgba(0,0,0,0.06);
+}
+
+.col-delivery .summary-total-badge {
+color: #19783f;
+border-color: rgba(37, 155, 83, 0.3);
+}
+
+.col-return .summary-total-badge {
+color: #b52270;
+border-color: rgba(216, 59, 142, 0.3);
 }
 
 .summary-cards-container {
 display: flex;
 flex-direction: column;
 gap: 10px;
-min-height: 80px;
+min-height: 40px;
+transition: all 0.3s ease;
+overflow: hidden;
+}
+
+.summary-cards-container.collapsed .summary-card {
+display: none !important;
 }
 
 .summary-card {
@@ -254,11 +361,71 @@ box-shadow: 0 2px 8px rgba(0,0,0,0.04);
 transition: all 0.2s ease;
 background: #ffffff;
 border: 1px solid #eee8f5;
+position: relative;
+}
+
+.summary-card.completed-summary-item {
+opacity: 0.35;
+background: #f7f5fa;
+border-color: #e2dceb;
+}
+
+.summary-card.completed-summary-item:hover {
+opacity: 0.6;
 }
 
 .summary-card:hover {
 transform: translateY(-2px);
 box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+}
+
+/* Summary Pill Style with Color and Hover Animation */
+.summary-status-pill {
+position: absolute;
+top: 10px;
+right: 12px;
+display: flex;
+align-items: center;
+justify-content: center;
+padding: 5px 12px;
+border-radius: 8px;
+font-size: 9px;
+font-weight: 800;
+cursor: pointer;
+transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+user-select: none;
+text-align: center;
+letter-spacing: 0.03em;
+}
+
+.summary-pill-delivered {
+background: rgba(37, 155, 83, 0.12);
+color: #19783f;
+border: 1px solid rgba(37, 155, 83, 0.3);
+}
+
+.summary-pill-delivered:hover {
+background: var(--grad-fresh);
+color: #ffffff;
+border-color: var(--palette-green);
+transform: translateY(-2px) scale(1.05);
+box-shadow: 0 4px 12px rgba(37, 155, 83, 0.35);
+text-shadow: 0 1px 2px rgba(0,0,0,0.15);
+}
+
+.summary-pill-returned {
+background: rgba(216, 59, 142, 0.12);
+color: #b52270;
+border: 1px solid rgba(216, 59, 142, 0.3);
+}
+
+.summary-pill-returned:hover {
+background: var(--grad-warm);
+color: #ffffff;
+border-color: var(--palette-pink);
+transform: translateY(-2px) scale(1.05);
+box-shadow: 0 4px 12px rgba(216, 59, 142, 0.35);
+text-shadow: 0 1px 2px rgba(0,0,0,0.15);
 }
 
 .card-delivery {
@@ -274,6 +441,7 @@ font-size: 13px;
 font-weight: 800;
 color: #1c1624;
 letter-spacing: -0.01em;
+padding-right: 95px;
 }
 
 .summary-card .renter-name {
@@ -377,7 +545,7 @@ box-shadow: 0 0 8px var(--palette-pink);
 /* Main Dashboard Area */
 .main-dashboard {
 display: grid;
-grid-template-columns: 1fr 300px;
+grid-template-columns: 1fr 270px;
 gap: 18px;
 }
 
@@ -531,11 +699,11 @@ max-width: 100%;
 font-size: 13px;
 line-height: 1;
 transition: transform 0.2s ease;
-filter: drop-shadow(0 1px 2px rgba(0,0,0,0.15));
+filter: drop-shadow(0 2px 3px rgba(0,0,0,0.25));
 }
 
 .day:hover .dog-icon-booking {
-transform: scale(1.3);
+transform: scale(1.35) rotate(-5deg);
 }
 
 .empty{
@@ -550,53 +718,74 @@ pointer-events:none;
 background: rgba(255, 253, 248, 0.9);
 backdrop-filter: blur(12px);
 border-radius: 20px;
-padding: 20px;
+padding: 16px;
 box-shadow: 0 8px 24px rgba(0,0,0,0.04);
 display: flex;
 flex-direction: column;
-gap: 16px;
+gap: 12px;
 height: fit-content;
 max-height: 85vh;
 overflow-y: auto;
 position: sticky;
 top: 90px;
 border: 1px solid rgba(0, 0, 0, 0.06);
+width: 100%;
 }
 
 .panel-header {
 display: flex;
 justify-content: space-between;
-align-items: flex-baseline;
+align-items: center;
 border-bottom: 2px solid #eae2f2;
-padding-bottom: 12px;
+padding-bottom: 10px;
+}
+
+.panel-date-wrapper {
+display: flex;
+flex-direction: column;
 }
 
 .panel-weekday {
-font-size: 16px;
+font-size: 13px;
 font-weight: 800;
 color: #1c1624;
 letter-spacing: -0.01em;
 }
 
 .panel-date-num {
-font-size: 28px;
+font-size: 22px;
 font-weight: 800;
 background: var(--grad-primary);
 -webkit-background-clip: text;
 -webkit-text-fill-color: transparent;
 }
 
+/* Completed Pill Box in Side Pane Header */
+.side-completed-pill {
+background: #fde8e8;
+color: #c53030;
+border: 1px solid #f5c6cb;
+font-size: 10px;
+font-weight: 800;
+padding: 4px 10px;
+border-radius: 10px;
+letter-spacing: 0.03em;
+text-transform: uppercase;
+box-shadow: 0 2px 6px rgba(197, 48, 48, 0.15);
+animation: fadeInSlide 0.3s ease-out forwards;
+}
+
 .panel-content {
 display: flex;
 flex-direction: column;
-gap: 14px;
+gap: 12px;
 }
 
 .booking-card {
 background: #ffffff;
-padding: 16px;
-border-radius: 14px;
-border-left: 5px solid var(--palette-pink);
+padding: 12px;
+border-radius: 12px;
+border-left: 4px solid var(--palette-pink);
 box-shadow: 0 4px 12px rgba(0,0,0,0.04);
 position: relative;
 border-top: 1px solid #f0eaf7;
@@ -608,103 +797,69 @@ border-bottom: 1px solid #f0eaf7;
 display: flex;
 justify-content: space-between;
 align-items: center;
-margin-bottom: 10px;
-padding-bottom: 8px;
+margin-bottom: 8px;
+padding-bottom: 6px;
 border-bottom: 1px solid #f0eaf7;
 }
 
 .booking-number-badge {
 background: var(--grad-warm);
 color: white;
-font-size: 10px;
+font-size: 9px;
 font-weight: 800;
-padding: 3px 10px;
-border-radius: 12px;
+padding: 2px 8px;
+border-radius: 10px;
 text-shadow: 0 1px 2px rgba(0,0,0,0.15);
 }
 
 .booking-card h4 {
-font-size: 13px;
+font-size: 12px;
 color: #b52270;
 font-weight: 800;
 }
 
 .booking-field {
-font-size: 12px;
+font-size: 11px;
 color: #615473;
-margin-bottom: 5px;
+margin-bottom: 4px;
 display: flex;
 justify-content: space-between;
+gap: 4px;
+word-break: break-word;
 }
 
 .booking-field strong {
 color: #1c1624;
 font-weight: 700;
+text-align: right;
+}
+
+.total-days-pill {
+display: flex;
+align-items: center;
+justify-content: space-between;
+background: rgba(17, 162, 184, 0.1);
+border: 1px solid rgba(17, 162, 184, 0.3);
+padding: 5px 10px;
+border-radius: 8px;
+font-size: 11px;
+font-weight: 800;
+color: #0e8394;
+margin: 8px 0;
 }
 
 .booking-actions {
 display: flex;
-gap: 8px;
-margin-top: 12px;
-}
-
-/* Pill Box Toggles in Side Panel */
-.status-pill-container {
-display: flex;
-gap: 8px;
-margin-top: 12px;
-padding-top: 12px;
-border-top: 1px dashed #e6def0;
-}
-
-.status-pill {
-flex: 1;
-display: flex;
-align-items: center;
-justify-content: center;
-padding: 7px 10px;
-border-radius: 20px;
-background: #f7f3fd;
-color: #554a63;
-font-size: 11px;
-font-weight: 700;
-cursor: pointer;
-transition: all 0.25s ease;
-user-select: none;
-border: 1px solid #dcd3e8;
-text-align: center;
-}
-
-.status-pill input {
-display: none;
-}
-
-.status-pill:hover {
-background: #efe7f8;
-}
-
-.status-pill.pill-delivered.active {
-background: var(--grad-fresh);
-color: #ffffff;
-border-color: var(--palette-green);
-box-shadow: 0 3px 10px rgba(37, 155, 83, 0.3);
-text-shadow: 0 1px 2px rgba(0,0,0,0.15);
-}
-
-.status-pill.pill-returned.active {
-background: var(--grad-warm);
-color: #ffffff;
-border-color: var(--palette-pink);
-box-shadow: 0 3px 10px rgba(216, 59, 142, 0.3);
-text-shadow: 0 1px 2px rgba(0,0,0,0.15);
+gap: 6px;
+margin-top: 10px;
 }
 
 .no-booking-msg {
-font-size: 13px;
+font-size: 12px;
 color: #7d728c;
 font-style: italic;
 text-align: center;
-padding: 20px 0;
+padding: 16px 0;
 }
 
 /* Modal Popup */
@@ -720,13 +875,15 @@ display: none;
 justify-content: center;
 align-items: center;
 z-index: 2000;
+padding: 16px;
 }
 
 .modal {
 background: #ffffff;
 padding: 26px;
 border-radius: 22px;
-width: 400px;
+width: 100%;
+max-width: 420px;
 box-shadow: 0 16px 40px rgba(0,0,0,0.12);
 border: 2px solid transparent;
 border-image: var(--grad-full) 1;
@@ -769,6 +926,7 @@ background: #fcfbfe;
 color: #1c1624;
 transition: all 0.2s;
 font-weight: 500;
+width: 100%;
 }
 
 .modal-group input:focus, .modal-group select:focus {
@@ -777,18 +935,13 @@ background: #ffffff;
 box-shadow: 0 0 0 3px rgba(216, 59, 142, 0.15);
 }
 
-/* Custom Time Selector Row with AM/PM */
 .time-selector-row {
 display: flex;
-gap: 8px;
-}
-
-.time-selector-row input[type="text"] {
-flex: 1;
+gap: 6px;
 }
 
 .time-selector-row select {
-width: 75px;
+flex: 1;
 }
 
 .modal-actions {
@@ -801,8 +954,8 @@ margin-top: 20px;
 .btn-edit {
 background: var(--grad-cool);
 border: none;
-padding: 8px 14px;
-border-radius: 10px;
+padding: 6px 10px;
+border-radius: 8px;
 cursor: pointer;
 color: #ffffff;
 font-weight: 700;
@@ -821,8 +974,8 @@ box-shadow: 0 4px 12px rgba(17, 162, 184, 0.35);
 .btn-cancel {
 background: #eae2f2;
 border: none;
-padding: 8px 14px;
-border-radius: 10px;
+padding: 6px 10px;
+border-radius: 8px;
 cursor: pointer;
 color: #554a63;
 font-weight: 700;
@@ -855,9 +1008,37 @@ transform: translateY(-1px);
 box-shadow: 0 6px 18px rgba(216, 59, 142, 0.45);
 }
 
-@media (max-width: 768px) {
+@media (max-width: 900px) {
+  body {
+    padding: 80px 12px 12px 12px;
+  }
+  
+  .wrapper {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .main-dashboard {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .details-panel {
+    position: static;
+    max-height: none;
+  }
+
   .summary-columns-wrapper {
     grid-template-columns: 1fr;
+  }
+  
+  .navbar {
+    padding: 10px 16px;
+  }
+  
+  .nav-center {
+    position: static;
+    transform: none;
   }
 }
 
@@ -872,10 +1053,13 @@ box-shadow: 0 6px 18px rgba(216, 59, 142, 0.45);
     <svg class="paw-logo" viewBox="0 0 24 24">
       <path d="M12 8.5c1.8 0 3-1.4 3-3.1 0-1.7-1.2-3.1-3-3.1s-3 1.4-3 3.1c0 1.7 1.2 3.1 3 3.1zm-5.5 1.5c1.4 0 2.5-1.1 2.5-2.5S7.9 5 6.5 5 4 6.1 4 7.5s1.1 2.5 2.5 2.5zm11 0c1.4 0 2.5-1.1 2.5-2.5S18.9 5 17.5 5 15 6.1 15 7.5s1.1 2.5 2.5 2.5zM12 10.5c-3.8 0-7 2.6-7 6 0 2.9 2.4 5.5 7 5.5s7-2.6 7-5.5c0-3.4-3.2-6-7-6z"/>
     </svg>
-    <span>AE Camera Rental</span>
+    <span>AE CAMERA RENTAL</span>
+  </div>
+  <div class="nav-center">
+    <button class="add-btn" id="openModalBtn">+ Add Booking</button>
   </div>
   <div class="nav-actions">
-    <button class="add-btn" id="openModalBtn">+ Add Booking</button>
+    <!-- Placeholder or secondary utility elements if needed -->
   </div>
 </nav>
 
@@ -887,25 +1071,33 @@ box-shadow: 0 6px 18px rgba(216, 59, 142, 0.45);
     </div>
     <div class="summary-controls">
       <label for="summaryDatePicker">Select Overview Date:</label>
-      <input type="date" id="summaryDatePicker" value="2026-08-01" min="2026-01-01" max="2026-12-31">
+      <input type="date" id="summaryDatePicker" min="2026-01-01" max="2026-12-31">
     </div>
   </div>
 
   <div class="summary-columns-wrapper">
-    <!-- Light Green Deliveries Column -->
+    <!-- Deliveries Column with Truck Icon -->
     <div class="summary-column col-delivery">
-      <div class="summary-column-title title-delivery">
-        <span>🚚</span> Deliveries for the Day
+      <div class="summary-column-header title-delivery" onclick="toggleSummarySection('delivery')">
+        <div class="summary-column-header-left">
+          <button class="collapse-toggle-btn" id="deliveryToggleBtn">-</button>
+          <div class="summary-column-title"><span>🚚</span> Deliveries for the Day</div>
+        </div>
+        <div class="summary-total-badge" id="deliveryTotalBadge">Total: 0</div>
       </div>
       <div class="summary-cards-container" id="deliveryCardsContainer">
         <!-- Populated via JS -->
       </div>
     </div>
 
-    <!-- Light Red Returns Column -->
+    <!-- Returns Column with Shipping Box Icon -->
     <div class="summary-column col-return">
-      <div class="summary-column-title title-return">
-        <span>📦</span> Returns for the Day
+      <div class="summary-column-header title-return" onclick="toggleSummarySection('return')">
+        <div class="summary-column-header-left">
+          <button class="collapse-toggle-btn" id="returnToggleBtn">-</button>
+          <div class="summary-column-title"><span>📦</span> Returns for the Day</div>
+        </div>
+        <div class="summary-total-badge" id="returnTotalBadge">Total: 0</div>
       </div>
       <div class="summary-cards-container" id="returnCardsContainer">
         <!-- Populated via JS -->
@@ -913,6 +1105,13 @@ box-shadow: 0 6px 18px rgba(216, 59, 142, 0.45);
     </div>
   </div>
 </section>
+
+<!-- Section Divider between Summary and Calendar Booking Section -->
+<div class="section-divider">
+  <div class="section-divider-content">
+    <span>📅</span> Booking Schedule &amp; Calendars
+  </div>
+</div>
 
 <div class="wrapper">
 
@@ -931,11 +1130,11 @@ box-shadow: 0 6px 18px rgba(216, 59, 142, 0.45);
 
 <div class="main-dashboard">
   <div>
-    <!-- Small Section for 12 Months Dropdown -->
+    <!-- Month Filter Bar -->
     <div class="month-filter-container">
       <label for="monthSelectFilter">Display Month:</label>
       <select id="monthSelectFilter" onchange="filterCalendarMonth(this.value)">
-        <option value="all" selected>All Months</option>
+        <option value="all">All Months</option>
         <option value="january">January</option>
         <option value="february">February</option>
         <option value="march">March</option>
@@ -959,8 +1158,11 @@ box-shadow: 0 6px 18px rgba(216, 59, 142, 0.45);
   <!-- Side Details Panel -->
   <div class="details-panel">
     <div class="panel-header">
-      <div class="panel-weekday" id="panelWeekday">Select Date</div>
-      <div class="panel-date-num" id="panelDateNum">--</div>
+      <div class="panel-date-wrapper">
+        <div class="panel-weekday" id="panelWeekday">Select Date</div>
+        <div class="panel-date-num" id="panelDateNum">--</div>
+      </div>
+      <div id="panelHeaderRightContainer"></div>
     </div>
     <div class="panel-content" id="panelContent">
       <div class="no-booking-msg">Click on any date to inspect booking details.</div>
@@ -996,13 +1198,24 @@ box-shadow: 0 6px 18px rgba(216, 59, 142, 0.45);
 
       <div class="modal-group">
         <label for="deliveryDateInput">Delivery Date <span class="req">*</span></label>
-        <input type="date" id="deliveryDateInput" min="2026-01-01" max="2026-12-31" value="2026-08-01" required>
+        <input type="date" id="deliveryDateInput" min="2026-01-01" max="2026-12-31" required>
       </div>
       
       <div class="modal-group">
         <label>Pickup / Delivery Time <span class="req">*</span></label>
         <div class="time-selector-row">
-          <input type="text" id="pickupTimeInput" placeholder="09:00" value="09:00" required>
+          <select id="pickupHourInput">
+            <option value="01">01</option><option value="02">02</option><option value="03">03</option>
+            <option value="04">04</option><option value="05">05</option><option value="06">06</option>
+            <option value="07">07</option><option value="08">08</option><option value="09" selected>09</option>
+            <option value="10">10</option><option value="11">11</option><option value="12">12</option>
+          </select>
+          <select id="pickupMinInput">
+            <option value="00" selected>00</option>
+            <option value="15">15</option>
+            <option value="30">30</option>
+            <option value="45">45</option>
+          </select>
           <select id="pickupAmpmInput">
             <option value="AM" selected>AM</option>
             <option value="PM">PM</option>
@@ -1012,13 +1225,24 @@ box-shadow: 0 6px 18px rgba(216, 59, 142, 0.45);
 
       <div class="modal-group">
         <label for="returnDateInput">Return Date <span class="req">*</span></label>
-        <input type="date" id="returnDateInput" min="2026-01-01" max="2026-12-31" value="2026-08-01" required>
+        <input type="date" id="returnDateInput" min="2026-01-01" max="2026-12-31" required>
       </div>
 
       <div class="modal-group">
         <label>Return Time <span class="req">*</span></label>
         <div class="time-selector-row">
-          <input type="text" id="returnTimeInput" placeholder="06:00" value="06:00" required>
+          <select id="returnHourInput">
+            <option value="01">01</option><option value="02">02</option><option value="03">03</option>
+            <option value="04">04</option><option value="05">05</option><option value="06" selected>06</option>
+            <option value="07">07</option><option value="08">08</option><option value="09">09</option>
+            <option value="10">10</option><option value="11">11</option><option value="12">12</option>
+          </select>
+          <select id="returnMinInput">
+            <option value="00" selected>00</option>
+            <option value="15">15</option>
+            <option value="30">30</option>
+            <option value="45">45</option>
+          </select>
           <select id="returnAmpmInput">
             <option value="AM">AM</option>
             <option value="PM" selected>PM</option>
@@ -1054,29 +1278,46 @@ const months=[
 const weekdays=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
 const weekdayAbbr=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
 
-// Multi-booking store structure loaded from localStorage or initialized empty
 let bookingsStore = JSON.parse(localStorage.getItem("ae_camera_bookings")) || {}; 
 let activeEditingState = null; 
+let lastSelectedDayContext = null;
 
 const calendarContainer = document.getElementById("calendarContainer");
 const cameraElements = document.querySelectorAll(".sidebar .camera");
 
-// Side Panel Elements
 const panelWeekday = document.getElementById("panelWeekday");
 const panelDateNum = document.getElementById("panelDateNum");
 const panelContent = document.getElementById("panelContent");
+const panelHeaderRightContainer = document.getElementById("panelHeaderRightContainer");
 
-// Summary Dashboard Elements
 const summaryDatePicker = document.getElementById("summaryDatePicker");
 const deliveryCardsContainer = document.getElementById("deliveryCardsContainer");
 const returnCardsContainer = document.getElementById("returnCardsContainer");
+const deliveryTotalBadge = document.getElementById("deliveryTotalBadge");
+const returnTotalBadge = document.getElementById("returnTotalBadge");
+const deliveryToggleBtn = document.getElementById("deliveryToggleBtn");
+const returnToggleBtn = document.getElementById("returnToggleBtn");
 
-// Save store state to localStorage
+const now = new Date();
+const currentYear = now.getFullYear();
+const currentMonthIndex = now.getMonth();
+const monthNamesLowercase = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"];
+const currentMonthNameLower = monthNamesLowercase[currentMonthIndex];
+
+const padZero = (num) => String(num).padStart(2, '0');
+const todayFormatted = `${currentYear}-${padZero(currentMonthIndex + 1)}-${padZero(now.getDate())}`;
+
+summaryDatePicker.value = todayFormatted;
+document.getElementById("deliveryDateInput").value = todayFormatted;
+document.getElementById("returnDateInput").value = todayFormatted;
+
+const monthSelectFilter = document.getElementById("monthSelectFilter");
+monthSelectFilter.value = currentMonthNameLower;
+
 function persistBookings() {
   localStorage.setItem("ae_camera_bookings", JSON.stringify(bookingsStore));
 }
 
-// Date Formatter: YYYY-MM-DD to "Aug 1, 2026"
 function formatDateShort(dateStr) {
   if (!dateStr) return "";
   const [year, month, day] = dateStr.split("-").map(Number);
@@ -1084,7 +1325,6 @@ function formatDateShort(dateStr) {
   return `${monthNamesShort[month - 1]} ${day}, ${year}`;
 }
 
-// Helper Functions to Parse Time to Timestamp for Overlap Calculation
 function parseTimeToMinutes(timeStr, ampm) {
   let [hours, minutes] = timeStr.split(':').map(Number);
   if (isNaN(minutes)) minutes = 0;
@@ -1103,7 +1343,21 @@ function parseDateTimeToTimestamp(dateStr, timeStrWithAmpm) {
   return dateObj.getTime() + minutes * 60 * 1000;
 }
 
-// Build Calendar Views per Camera for all 12 Months
+// Generate date keys between start and end inclusive
+function getDatesInRange(startDateStr, endDateStr) {
+  let dates = [];
+  let curr = new Date(startDateStr);
+  let last = new Date(endDateStr);
+  while (curr <= last) {
+    let y = curr.getFullYear();
+    let m = padZero(curr.getMonth() + 1);
+    let d = padZero(curr.getDate());
+    dates.push(`${y}-${m}-${d}`);
+    curr.setDate(curr.getDate() + 1);
+  }
+  return dates;
+}
+
 cameraElements.forEach((camEl, idx) => {
   const camId = camEl.dataset.id;
   if (!bookingsStore[camId]) {
@@ -1120,7 +1374,7 @@ cameraElements.forEach((camEl, idx) => {
     section.id = `${camId}-${month.name.toLowerCase()}`;
     section.dataset.month = month.name.toLowerCase();
 
-    section.innerHTML = `<h2>${month.name} 2026</h2>`;
+    section.innerHTML = `<h2>${month.name} ${currentYear}</h2>`;
 
     const grid = document.createElement("div");
     grid.className = "days";
@@ -1141,7 +1395,7 @@ cameraElements.forEach((camEl, idx) => {
     for(let i = 1; i <= month.days; i++) {
       const day = document.createElement("div");
       day.className = "day";
-      const dateKey = `2026-${String(month.num).padStart(2, '0')}-${String(i).padStart(2, '0')}`;
+      const dateKey = `${currentYear}-${String(month.num).padStart(2, '0')}-${String(i).padStart(2, '0')}`;
       day.id = `${camId}-${dateKey}`;
       day.innerHTML = `<span>${i}</span><div class="dog-icons-container"></div>`;
 
@@ -1161,15 +1415,44 @@ cameraElements.forEach((camEl, idx) => {
   });
 
   calendarContainer.appendChild(calView);
-  
-  // Initialize UI state elements from loaded storage
-  Object.keys(bookingsStore[camId]).forEach(dateKey => {
-    refreshDayCell(camId, dateKey);
-  });
   updateSidebarStatus(camId);
 });
 
-// Month Filter Function
+// Refresh all cells for a camera based on all its bookings ranges
+function refreshAllDayCellsForCamera(camId) {
+  months.forEach(month => {
+    for(let i = 1; i <= month.days; i++) {
+      const dateKey = `${currentYear}-${String(month.num).padStart(2, '0')}-${String(i).padStart(2, '0')}`;
+      const dayEl = document.getElementById(`${camId}-${dateKey}`);
+      if (dayEl) {
+        dayEl.classList.remove("bookedDay");
+        dayEl.querySelector(".dog-icons-container").innerHTML = "";
+      }
+    }
+  });
+
+  if (!bookingsStore[camId]) return;
+
+  Object.keys(bookingsStore[camId]).forEach(bKey => {
+    const list = bookingsStore[camId][bKey];
+    list.forEach(booking => {
+      const rangeDates = getDatesInRange(booking.deliveryDate, booking.returnDate);
+      rangeDates.forEach(dateKey => {
+        const dayEl = document.getElementById(`${camId}-${dateKey}`);
+        if (dayEl) {
+          dayEl.classList.add("bookedDay");
+          const iconsContainer = dayEl.querySelector(".dog-icons-container");
+          iconsContainer.innerHTML += `<span class="dog-icon-booking">🐶</span>`;
+        }
+      });
+    });
+  });
+}
+
+cameraElements.forEach(camEl => {
+  refreshAllDayCellsForCamera(camEl.dataset.id);
+});
+
 function filterCalendarMonth(selectedMonth) {
   const allMonthSections = document.querySelectorAll(".month");
   allMonthSections.forEach(sec => {
@@ -1181,7 +1464,8 @@ function filterCalendarMonth(selectedMonth) {
   });
 }
 
-// Tab Click Switching Handler
+filterCalendarMonth(currentMonthNameLower);
+
 cameraElements.forEach(camEl => {
   camEl.addEventListener("click", () => {
     switchCameraTab(camEl.dataset.id);
@@ -1204,20 +1488,48 @@ function switchCameraTab(targetCamId) {
   resetSidePanel();
 }
 
-// Select Day Cell & Populate Side Panel
 function selectDayCell(dayEl, camId, monthName, dateNum, dayOfWeek, dateKey) {
   document.querySelectorAll('.day').forEach(d => d.classList.remove('selected-day'));
-  dayEl.classList.add('selected-day');
+  if (dayEl) dayEl.classList.add('selected-day');
+
+  lastSelectedDayContext = { dayEl, camId, monthName, dateNum, dayOfWeek, dateKey };
 
   panelWeekday.innerText = `${dayOfWeek}, ${monthName}`;
   panelDateNum.innerText = dateNum;
 
-  const bookingsList = bookingsStore[camId][dateKey] || [];
+  let activeBookingsForDay = [];
+  if (bookingsStore[camId]) {
+    Object.keys(bookingsStore[camId]).forEach(bKey => {
+      bookingsStore[camId][bKey].forEach(booking => {
+        const range = getDatesInRange(booking.deliveryDate, booking.returnDate);
+        if (range.includes(dateKey)) {
+          if (!activeBookingsForDay.some(b => b.id === booking.id)) {
+            activeBookingsForDay.push(booking);
+          }
+        }
+      });
+    });
+  }
+
   const activeCamName = document.querySelector(`.sidebar .camera[data-id="${camId}"]`).childNodes[0].textContent.trim();
 
-  if (bookingsList.length > 0) {
+  let allCompletedForDay = activeBookingsForDay.length > 0;
+  activeBookingsForDay.forEach(b => {
+    if (!b.isDelivered || !b.isReturned) {
+      allCompletedForDay = false;
+    }
+  });
+
+  if (allCompletedForDay && activeBookingsForDay.length > 0) {
+    panelHeaderRightContainer.innerHTML = `<div class="side-completed-pill">COMPLETED</div>`;
+  } else {
+    panelHeaderRightContainer.innerHTML = "";
+  }
+
+  if (activeBookingsForDay.length > 0) {
     let cardsHTML = "";
-    bookingsList.forEach((booking, index) => {
+    activeBookingsForDay.forEach((booking, index) => {
+      const totalDaysCount = getDatesInRange(booking.deliveryDate, booking.returnDate).length;
       cardsHTML += `
         <div class="booking-card">
           <div class="booking-card-header">
@@ -1230,20 +1542,14 @@ function selectDayCell(dayEl, camId, monthName, dateNum, dayOfWeek, dateKey) {
           <div class="booking-field"><span>Return Date:</span> <strong>${formatDateShort(booking.returnDate)}</strong></div>
           <div class="booking-field"><span>Return Time:</span> <strong>${booking.returnTime}</strong></div>
           
-          <div class="status-pill-container">
-            <label class="status-pill pill-delivered ${booking.isDelivered ? 'active' : ''}">
-              <input type="checkbox" ${booking.isDelivered ? 'checked' : ''} onchange="toggleBookingStatusPill('${camId}', '${dateKey}', ${booking.id}, 'isDelivered', this)">
-              <span>🚚 Delivered</span>
-            </label>
-            <label class="status-pill pill-returned ${booking.isReturned ? 'active' : ''}">
-              <input type="checkbox" ${booking.isReturned ? 'checked' : ''} onchange="toggleBookingStatusPill('${camId}', '${dateKey}', ${booking.id}, 'isReturned', this)">
-              <span>📦 Returned</span>
-            </label>
+          <div class="total-days-pill">
+            <span>TOTAL DAYS</span>
+            <span>${totalDaysCount} ${totalDaysCount === 1 ? 'Day' : 'Days'}</span>
           </div>
-          
+
           <div class="booking-actions">
-            <button class="btn-edit" onclick="editBooking('${camId}', '${dateKey}', ${booking.id})">Edit</button>
-            <button class="btn-cancel" onclick="removeBooking('${camId}', '${dateKey}', ${booking.id})">Cancel</button>
+            <button class="btn-edit" onclick="editBooking('${camId}', '${booking.deliveryDate}', ${booking.id})">Edit</button>
+            <button class="btn-cancel" onclick="removeBooking('${camId}', ${booking.id})">Cancel</button>
           </div>
         </div>
       `;
@@ -1254,70 +1560,93 @@ function selectDayCell(dayEl, camId, monthName, dateNum, dayOfWeek, dateKey) {
   }
 }
 
-// Toggle Delivered / Returned status for pill box
-function toggleBookingStatusPill(camId, dateKey, bookingId, field, checkboxEl) {
-  const list = bookingsStore[camId] && bookingsStore[camId][dateKey];
-  if (list) {
-    const booking = list.find(b => b.id === bookingId);
-    if (booking) {
-      booking[field] = checkboxEl.checked;
-      persistBookings();
-      const pillLabel = checkboxEl.parentElement;
-      if (checkboxEl.checked) {
-        pillLabel.classList.add("active");
-      } else {
-        pillLabel.classList.remove("active");
+function markSummaryItem(camId, dateKey, bookingId, field) {
+  if (bookingsStore[camId]) {
+    Object.keys(bookingsStore[camId]).forEach(bKey => {
+      const booking = bookingsStore[camId][bKey].find(b => b.id === bookingId);
+      if (booking) {
+        booking[field] = true;
+        persistBookings();
+        renderDailySummary();
+
+        if (lastSelectedDayContext && lastSelectedDayContext.camId === camId) {
+          selectDayCell(
+            lastSelectedDayContext.dayEl,
+            lastSelectedDayContext.camId,
+            lastSelectedDayContext.monthName,
+            lastSelectedDayContext.dateNum,
+            lastSelectedDayContext.dayOfWeek,
+            lastSelectedDayContext.dateKey
+          );
+        }
       }
-      renderDailySummary();
-    }
+    });
   }
 }
 
 function resetSidePanel() {
   document.querySelectorAll('.day').forEach(d => d.classList.remove('selected-day'));
+  lastSelectedDayContext = null;
   panelWeekday.innerText = "Select Date";
   panelDateNum.innerText = "--";
+  panelHeaderRightContainer.innerHTML = "";
   panelContent.innerHTML = `<div class="no-booking-msg">Click on any date to inspect booking details.</div>`;
 }
 
-// Edit Specific Booking
-function editBooking(camId, dateKey, bookingId) {
-  const list = bookingsStore[camId][dateKey] || [];
-  const booking = list.find(b => b.id === bookingId);
-  if (!booking) return;
+function toggleSummarySection(type) {
+  if (type === 'delivery') {
+    deliveryCardsContainer.classList.toggle('collapsed');
+    deliveryToggleBtn.innerText = deliveryCardsContainer.classList.contains('collapsed') ? '+' : '-';
+  } else if (type === 'return') {
+    returnCardsContainer.classList.toggle('collapsed');
+    returnToggleBtn.innerText = returnCardsContainer.classList.contains('collapsed') ? '+' : '-';
+  }
+}
 
-  activeEditingState = { camId, oldDateKey: dateKey, bookingId };
+function editBooking(camId, dateKey, bookingId) {
+  let targetBooking = null;
+  let targetDateKey = "";
+  Object.keys(bookingsStore[camId] || {}).forEach(k => {
+    const found = bookingsStore[camId][k].find(b => b.id === bookingId);
+    if (found) {
+      targetBooking = found;
+      targetDateKey = k;
+    }
+  });
+
+  if (!targetBooking) return;
+
+  activeEditingState = { camId, oldDateKey: targetDateKey, bookingId };
 
   document.getElementById("modalTitle").innerText = "Edit Booking";
 
-  renterInput.value = booking.renter;
+  renterInput.value = targetBooking.renter;
   cameraSelectInput.value = camId;
-  deliveryDateInput.value = booking.deliveryDate;
+  deliveryDateInput.value = targetBooking.deliveryDate;
   
-  // Parse pickup 12hr time
-  const [pTime, pAmpm] = booking.pickup.split(" ");
-  pickupTimeInput.value = pTime;
+  const [pTimeStr, pAmpm] = targetBooking.pickup.split(" ");
+  const [pHr, pMin] = pTimeStr.split(":");
+  pickupHourInput.value = pHr || "09";
+  pickupMinInput.value = pMin || "00";
   pickupAmpmInput.value = pAmpm || "AM";
 
-  returnDateInput.value = booking.returnDate;
+  returnDateInput.value = targetBooking.returnDate;
   
-  // Parse return 12hr time
-  const [rTime, rAmpm] = booking.returnTime.split(" ");
-  returnTimeInput.value = rTime;
+  const [rTimeStr, rAmpm] = targetBooking.returnTime.split(" ");
+  const [rHr, rMin] = rTimeStr.split(":");
+  returnHourInput.value = rHr || "06";
+  returnMinInput.value = rMin || "00";
   returnAmpmInput.value = rAmpm || "PM";
 
   modalOverlay.style.display = "flex";
 }
 
-// Render Separated Daily Overview Dashboard
 function renderDailySummary() {
   const selectedDateVal = summaryDatePicker.value;
   if (!selectedDateVal) return;
 
-  let deliveryHTML = "";
-  let returnHTML = "";
-  let deliveryCount = 0;
-  let returnCount = 0;
+  let deliveryItems = [];
+  let returnItems = [];
 
   cameraElements.forEach(camEl => {
     const camId = camEl.dataset.id;
@@ -1328,79 +1657,109 @@ function renderDailySummary() {
         const bookingsList = bookingsStore[camId][bKey];
 
         bookingsList.forEach(booking => {
-          // Delivery Match (Only display if not marked as Delivered)
-          if (booking.deliveryDate === selectedDateVal && !booking.isDelivered) {
-            deliveryCount++;
-            deliveryHTML += `
-              <div class="summary-card card-delivery">
-                <div class="cam-title">Camera Type: ${camName}</div>
-                <div class="renter-name">Name of Renter: ${booking.renter}</div>
-                <div class="time-range">Delivery Date: ${formatDateShort(booking.deliveryDate)}</div>
-                <div class="time-range">Pickup Time: ${booking.pickup}</div>
-              </div>
-            `;
+          if (booking.deliveryDate === selectedDateVal) {
+            const timeMinutes = parseTimeToMinutes(...booking.pickup.split(" "));
+            deliveryItems.push({
+              camId,
+              camName,
+              booking,
+              timeMinutes,
+              bKey
+            });
           }
 
-          // Return Match (Only display if not marked as Returned)
-          if (booking.returnDate === selectedDateVal && !booking.isReturned) {
-            returnCount++;
-            returnHTML += `
-              <div class="summary-card card-return">
-                <div class="cam-title">Camera Type: ${camName}</div>
-                <div class="renter-name">Name of Renter: ${booking.renter}</div>
-                <div class="time-range">Return Date: ${formatDateShort(booking.returnDate)}</div>
-                <div class="time-range">Return Time: ${booking.returnTime}</div>
-              </div>
-            `;
+          if (booking.returnDate === selectedDateVal) {
+            const timeMinutes = parseTimeToMinutes(...booking.returnTime.split(" "));
+            returnItems.push({
+              camId,
+              camName,
+              booking,
+              timeMinutes,
+              bKey
+            });
           }
         });
       });
     }
   });
 
-  deliveryCardsContainer.innerHTML = deliveryCount > 0 
+  // Sort earliest to latest time schedule
+  deliveryItems.sort((a, b) => a.timeMinutes - b.timeMinutes);
+  returnItems.sort((a, b) => a.timeMinutes - b.timeMinutes);
+
+  let deliveryHTML = "";
+  deliveryItems.forEach(item => {
+    const isCompleted = item.booking.isDelivered ? 'completed-summary-item' : '';
+    deliveryHTML += `
+      <div class="summary-card card-delivery ${isCompleted}">
+        <div class="summary-status-pill summary-pill-delivered" onclick="markSummaryItem('${item.camId}', '${item.bKey}', ${item.booking.id}, 'isDelivered')">
+          DELIVERED
+        </div>
+        <div class="cam-title">Camera Type: ${item.camName}</div>
+        <div class="renter-name">Name of Renter: ${item.booking.renter}</div>
+        <div class="time-range">Delivery Date: ${formatDateShort(item.booking.deliveryDate)}</div>
+        <div class="time-range">Pickup Time: ${item.booking.pickup}</div>
+      </div>
+    `;
+  });
+
+  let returnHTML = "";
+  returnItems.forEach(item => {
+    const isCompleted = item.booking.isReturned ? 'completed-summary-item' : '';
+    returnHTML += `
+      <div class="summary-card card-return ${isCompleted}">
+        <div class="summary-status-pill summary-pill-returned" onclick="markSummaryItem('${item.camId}', '${item.bKey}', ${item.booking.id}, 'isReturned')">
+          RETURNED
+        </div>
+        <div class="cam-title">Camera Type: ${item.camName}</div>
+        <div class="renter-name">Name of Renter: ${item.booking.renter}</div>
+        <div class="time-range">Return Date: ${formatDateShort(item.booking.returnDate)}</div>
+        <div class="time-range">Return Time: ${item.booking.returnTime}</div>
+      </div>
+    `;
+  });
+
+  deliveryCardsContainer.innerHTML = deliveryItems.length > 0 
     ? deliveryHTML 
     : `<div class="no-summary-msg">No camera deliveries scheduled.</div>`;
 
-  returnCardsContainer.innerHTML = returnCount > 0 
+  returnCardsContainer.innerHTML = returnItems.length > 0 
     ? returnHTML 
     : `<div class="no-summary-msg">No camera returns scheduled.</div>`;
+
+  deliveryTotalBadge.innerText = `Total: ${deliveryItems.length}`;
+  returnTotalBadge.innerText = `Total: ${returnItems.length}`;
 }
 
 summaryDatePicker.addEventListener("change", renderDailySummary);
 
-// Refresh Cell UI with Emojis
-function refreshDayCell(camId, dateKey) {
-  const dayEl = document.getElementById(`${camId}-${dateKey}`);
-  if (!dayEl) return;
-
-  const bookingsList = bookingsStore[camId] && bookingsStore[camId][dateKey] ? bookingsStore[camId][dateKey] : [];
-  const iconsContainer = dayEl.querySelector(".dog-icons-container");
-  
-  if (bookingsList.length > 0) {
-    dayEl.classList.add("bookedDay");
-    iconsContainer.innerHTML = bookingsList.map(() => `<span class="dog-icon-booking">🐶</span>`).join("");
-  } else {
-    dayEl.classList.remove("bookedDay");
-    iconsContainer.innerHTML = "";
-  }
-}
-
-// Remove Specific Booking
-function removeBooking(camId, dateKey, bookingId) {
-  if (bookingsStore[camId] && bookingsStore[camId][dateKey]) {
-    bookingsStore[camId][dateKey] = bookingsStore[camId][dateKey].filter(b => b.id !== bookingId);
-    if (bookingsStore[camId][dateKey].length === 0) {
-      delete bookingsStore[camId][dateKey];
-    }
+function removeBooking(camId, bookingId) {
+  let foundKey = null;
+  if (bookingsStore[camId]) {
+    Object.keys(bookingsStore[camId]).forEach(k => {
+      const idx = bookingsStore[camId][k].findIndex(b => b.id === bookingId);
+      if (idx !== -1) {
+        bookingsStore[camId][k].splice(idx, 1);
+        foundKey = k;
+        if (bookingsStore[camId][k].length === 0) {
+          delete bookingsStore[camId][k];
+        }
+      }
+    });
   }
 
   persistBookings();
-  refreshDayCell(camId, dateKey);
+  refreshAllDayCellsForCamera(camId);
   
-  const dayEl = document.getElementById(`${camId}-${dateKey}`);
-  if (dayEl && dayEl.classList.contains("selected-day")) {
-    dayEl.click();
+  if (lastSelectedDayContext && lastSelectedDayContext.camId === camId) {
+    selectDayCell(
+      lastSelectedDayContext.dayEl,
+      lastSelectedDayContext.camId,
+      lastSelectedDayContext.monthName,
+      lastSelectedDayContext.dateNum,
+      lastSelectedDayContext.dayOfWeek,
+      lastSelectedDayContext.dateKey
+    );
   } else {
     resetSidePanel();
   }
@@ -1417,7 +1776,6 @@ function updateSidebarStatus(camId) {
   }
 }
 
-// Modal Logic
 const modalOverlay = document.getElementById("modalOverlay");
 const openModalBtn = document.getElementById("openModalBtn");
 const closeModalBtn = document.getElementById("closeModalBtn");
@@ -1425,9 +1783,11 @@ const renterInput = document.getElementById("renterInput");
 const cameraSelectInput = document.getElementById("cameraSelectInput");
 const deliveryDateInput = document.getElementById("deliveryDateInput");
 const returnDateInput = document.getElementById("returnDateInput");
-const pickupTimeInput = document.getElementById("pickupTimeInput");
+const pickupHourInput = document.getElementById("pickupHourInput");
+const pickupMinInput = document.getElementById("pickupMinInput");
 const pickupAmpmInput = document.getElementById("pickupAmpmInput");
-const returnTimeInput = document.getElementById("returnTimeInput");
+const returnHourInput = document.getElementById("returnHourInput");
+const returnMinInput = document.getElementById("returnMinInput");
 const returnAmpmInput = document.getElementById("returnAmpmInput");
 
 openModalBtn.onclick = () => {
@@ -1443,6 +1803,17 @@ openModalBtn.onclick = () => {
   }
 
   renterInput.value = "";
+  deliveryDateInput.value = todayFormatted;
+  returnDateInput.value = todayFormatted;
+  
+  pickupHourInput.value = "09";
+  pickupMinInput.value = "00";
+  pickupAmpmInput.value = "AM";
+  
+  returnHourInput.value = "06";
+  returnMinInput.value = "00";
+  returnAmpmInput.value = "PM";
+
   modalOverlay.style.display = "flex";
 };
 
@@ -1451,17 +1822,16 @@ closeModalBtn.onclick = () => {
   activeEditingState = null;
 };
 
-// Save Booking Logic with Time Coincidence Check
 function saveBooking() {
   const selectedCamId = cameraSelectInput.value;
   const renterVal = renterInput.value.trim();
   const deliveryVal = deliveryDateInput.value;
   const returnDateVal = returnDateInput.value;
   
-  const pickupVal = `${pickupTimeInput.value.trim()} ${pickupAmpmInput.value}`;
-  const returnVal = `${returnTimeInput.value.trim()} ${returnAmpmInput.value}`;
+  const pickupVal = `${pickupHourInput.value}:${pickupMinInput.value} ${pickupAmpmInput.value}`;
+  const returnVal = `${returnHourInput.value}:${returnMinInput.value} ${returnAmpmInput.value}`;
 
-  if (!renterVal || !selectedCamId || !deliveryVal || !returnDateVal || !pickupTimeInput.value || !returnTimeInput.value) {
+  if (!renterVal || !selectedCamId || !deliveryVal || !returnDateVal) {
     alert("Please fill in all required fields.");
     return;
   }
@@ -1474,20 +1844,17 @@ function saveBooking() {
     return;
   }
 
-  // Check for time overlap with existing bookings across all dates for the chosen camera
   let hasOverlap = false;
   let conflictingRenter = "";
 
   Object.keys(bookingsStore[selectedCamId] || {}).forEach(dateKey => {
     const list = bookingsStore[selectedCamId][dateKey];
     list.forEach(booking => {
-      // Skip the current booking being edited
       if (activeEditingState && booking.id === activeEditingState.bookingId) return;
 
       const existingStart = parseDateTimeToTimestamp(booking.deliveryDate, booking.pickup);
       const existingEnd = parseDateTimeToTimestamp(booking.returnDate, booking.returnTime);
 
-      // Check time overlap: (StartA < EndB) AND (EndA > StartB)
       if (newStart < existingEnd && newEnd > existingStart) {
         hasOverlap = true;
         conflictingRenter = booking.renter;
@@ -1508,19 +1875,19 @@ function saveBooking() {
   if (activeEditingState) {
     const { camId: oldCamId, oldDateKey, bookingId } = activeEditingState;
 
-    if (bookingsStore[oldCamId] && bookingsStore[oldCamId][oldDateKey]) {
-      const oldBooking = bookingsStore[oldCamId][oldDateKey].find(b => b.id === bookingId);
-      if (oldBooking) {
-        prevDeliveredStatus = oldBooking.isDelivered || false;
-        prevReturnedStatus = oldBooking.isReturned || false;
-        bookingIdToUse = oldBooking.id;
-      }
-      bookingsStore[oldCamId][oldDateKey] = bookingsStore[oldCamId][oldDateKey].filter(b => b.id !== bookingId);
-      if (bookingsStore[oldCamId][oldDateKey].length === 0) {
-        delete bookingsStore[oldCamId][oldDateKey];
-      }
+    if (bookingsStore[oldCamId]) {
+      Object.keys(bookingsStore[oldCamId]).forEach(k => {
+        const idx = bookingsStore[oldCamId][k].findIndex(b => b.id === bookingId);
+        if (idx !== -1) {
+          prevDeliveredStatus = bookingsStore[oldCamId][k][idx].isDelivered || false;
+          prevReturnedStatus = bookingsStore[oldCamId][k][idx].isReturned || false;
+          bookingIdToUse = bookingsStore[oldCamId][k][idx].id;
+          bookingsStore[oldCamId][k].splice(idx, 1);
+          if (bookingsStore[oldCamId][k].length === 0) delete bookingsStore[oldCamId][k];
+        }
+      });
     }
-    refreshDayCell(oldCamId, oldDateKey);
+    refreshAllDayCellsForCamera(oldCamId);
   }
 
   if (!bookingsStore[selectedCamId]) {
@@ -1543,7 +1910,7 @@ function saveBooking() {
 
   persistBookings();
   switchCameraTab(selectedCamId);
-  refreshDayCell(selectedCamId, dateKey);
+  refreshAllDayCellsForCamera(selectedCamId);
 
   const targetDayEl = document.getElementById(`${selectedCamId}-${dateKey}`);
   if (targetDayEl) {
@@ -1558,7 +1925,6 @@ function saveBooking() {
   activeEditingState = null;
 }
 
-// Initial summary load
 renderDailySummary();
 
 </script>
